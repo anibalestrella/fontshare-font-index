@@ -1,0 +1,24 @@
+{
+  "source": "open-foundry-ofl",
+  "name": "Open Foundry (not on Google Fonts)",
+  "homepage": "https://open-foundry.com/",
+  "index_repo": "anibalestrella/fontshare-font-index",
+  "families": [
+    {"family": "Bagnard", "repo": "sebsan/Bagnard", "license": "OFL.txt", "category": "SERIF", "tags": ["Serif"],
+     "files": ["Bagnard.otf"]},
+    {"family": "Bluu Next", "repo": "jbmorizot/BluuNext", "license": "OFL_BluuNext.txt", "category": "SERIF", "tags": ["Serif"],
+     "files": ["Fonts/BluuNext-Bold.otf", "Fonts/BluuNext-Bolditalic.otf"]},
+    {"family": "Cotham Sans", "repo": "sebsan/Cotham", "license": "OFL.txt", "category": "SANS_SERIF", "tags": ["Sans"],
+     "files": ["CothamSans.otf"]},
+    {"family": "Ostrich Sans", "repo": "theleagueof/ostrich-sans", "license": "Open Font License.markdown", "category": "DISPLAY", "tags": ["Display"],
+     "files": ["OstrichSans-Black.otf", "OstrichSans-Bold.otf", "OstrichSans-Light.otf", "OstrichSans-Medium.otf"]},
+    {"family": "Ostrich Sans Dashed", "repo": "theleagueof/ostrich-sans", "license": "Open Font License.markdown", "category": "DISPLAY", "tags": ["Display"],
+     "files": ["OstrichSansDashed-Medium.otf"]},
+    {"family": "Ostrich Sans Inline", "repo": "theleagueof/ostrich-sans", "license": "Open Font License.markdown", "category": "DISPLAY", "tags": ["Display"],
+     "files": ["OstrichSansInline-Italic.otf", "OstrichSansInline-Regular.otf"]},
+    {"family": "Ostrich Sans Rounded", "repo": "theleagueof/ostrich-sans", "license": "Open Font License.markdown", "category": "DISPLAY", "tags": ["Display"],
+     "files": ["OstrichSansRounded-Medium.otf"]},
+    {"family": "Reglo", "repo": "sebsan/Reglo", "license": "OFL.txt", "category": "DISPLAY", "tags": ["Display"],
+     "files": ["Reglo-Bold.otf"]}
+  ]
+}

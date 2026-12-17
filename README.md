@@ -42,3 +42,17 @@ python3 check_index.py                    # every file via jsDelivr and GitHub r
 python3 check_index.py --template 0       # jsDelivr only
 python3 check_index.py --family Anton     # one family
 ```
+
+## More sources in this repo
+
+Two more indexes, built with `build_vfonts.py` from a manifest of pinned upstream GitHub repositories. Each lists only families that are not in Google Fonts and whose licence is OFL, Apache 2.0 or UFL.
+
+| Index | Add to ArtCraft Launcher | Families |
+|---|---|---|
+| v-fonts.com open source | `https://anibalestrella.github.io/fontshare-font-index/vfonts.json` | Amstelvar, Decovar, iA Writer Duo / Mono / Quattro, Minipax, Secuela, Sudo, Sudo UI, Voto Serif GX, Zinzin |
+| Open Foundry | `https://anibalestrella.github.io/fontshare-font-index/openfoundry.json` | Bagnard, Bluu Next, Cotham Sans, Ostrich Sans (+ Dashed, Inline, Rounded), Reglo |
+
+```sh
+# clone each manifest repo shallow as owner__repo into a folder, then:
+python build_vfonts.py vfonts_manifest.json CLONES google-fonts.json vfonts.json
+```
