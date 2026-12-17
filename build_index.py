@@ -35,6 +35,31 @@ def copyright_lines(text):
     head = text.split("This Font Software is licensed", 1)[0]
     return " ".join(l.strip() for l in head.splitlines() if l.strip())
 
+JUNK = re.compile(r"(^|/)(legacy|old|archives?|sources?|src|web ?fonts?|webfonts|v\d[\w.]*beta|fonts \d[\d.]*)(/|$)|unhinted|-VTT|-source\.|-NH\.", re.I)
+
+def select_files(files):
+    """One file per static face (style, weight, width), as the canonical index requires.
+
+    Shipped files win over legacy/archive/source/web copies; then TTF over OTF (what Google Fonts
+    serves); then the shortest path. Variable files keep only non-junk copies, unless all are junk.
+    """
+    def rank(x):
+        return (bool(JUNK.search(x["path"])), not x["path"].lower().endswith(".ttf"), len(x["path"]), x["path"])
+    # Clients install a family's files side by side, so file names must be unique too.
+    var = [x for x in files if x.get("axes")]
+    clean_var = [x for x in var if not JUNK.search(x["path"])] or var
+    chosen, names, faces = [], set(), set()
+    for x in sorted(clean_var, key=rank) + sorted((x for x in files if not x.get("axes")), key=rank):
+        name = x["path"].rsplit("/", 1)[-1].lower()
+        face = None if x.get("axes") else (x["style"], x["weight"], x.get("width", 100))
+        if name in names or (face and face in faces):
+            continue
+        names.add(name)
+        if face:
+            faces.add(face)
+        chosen.append(x)
+    return sorted(chosen, key=lambda x: x["path"])
+
 base = json.load(open(BASE))
 gf = json.load(open(GF))
 gf_by = {f["family"].lower(): f for f in gf["families"]}
@@ -58,7 +83,7 @@ for fam in base["families"]:
         raise SystemExit(f"{name}: licence is not OFL")
 
     files = []
-    for f in sorted(fam["files"], key=lambda x: x["path"]):
+    for f in select_files(fam["files"]):
         f = dict(f)
         if f.get("axes"):
             blob = fetch(f.get("repo", fam["repo"]), f.get("ref", fam["ref"]), f["path"])
@@ -69,8 +94,9 @@ for fam in base["families"]:
                 nm = tt["name"]
                 for inst in tt["fvar"].instances:
                     iname = nm.getDebugName(inst.subfamilyNameID) or ""
+                    order = [a["tag"] for a in f["axes"]]
                     insts.append({"name": iname,
-                                  "coordinates": {k: float(v) for k, v in sorted(inst.coordinates.items())}})
+                                  "coordinates": {k: float(inst.coordinates[k]) for k in order}})
             if insts:
                 f["instances"] = insts
                 italic = f.get("style") == "italic" or "Italic" in f["path"] or all(i["name"].endswith("Italic") for i in insts)
@@ -130,6 +156,8 @@ index = {
         "file_urls": ["https://cdn.jsdelivr.net/gh/{repo}@{ref}/{path}",
                       "https://raw.githubusercontent.com/{repo}/{ref}/{path}"],
     },
+    # Required by clients as defaults; every family and licence carries its own repo/ref.
+    "repo": "anibalestrella/fontshare-font-index", "ref": commit,
     "languages": languages, "scripts": scripts, "samples": samples, "families": families,
 }
 

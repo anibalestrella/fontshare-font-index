@@ -16,7 +16,7 @@ A gzipped copy is at `index.json.gz`.
 
 ## Contents
 
-- 27 families, 824 font files (OTF, static TTF, variable TTF).
+- 27 families, 346 font files: one file per static style (shipped TTF preferred over OTF; legacy, archive, source and web copies dropped) plus the variable fonts. Passes the canonical `craft-font-index` committed-index checks.
 - Metadata only. Font binaries stay in each family's upstream GitHub repository, pinned to a commit, and are fetched from jsDelivr or raw.githubusercontent.com.
 - Every font and licence file carries `size` + `sha256`.
 - Fontshare families under the ITF Free Font License are excluded: that licence does not permit redistribution.
