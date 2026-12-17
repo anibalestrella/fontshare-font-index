@@ -34,3 +34,11 @@ gzip -9 -n -c index.json > index.json.gz
 ## Licences
 
 Each font remains under the licence recorded for its family (`license`, `license_file`). Reserved Font Names are listed per family. This repository holds no font binaries.
+
+## Check downloads
+
+```sh
+python3 check_index.py                    # every file via jsDelivr and GitHub raw
+python3 check_index.py --template 0       # jsDelivr only
+python3 check_index.py --family Anton     # one family
+```
