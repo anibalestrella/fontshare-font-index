@@ -10,6 +10,9 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 
 MANIFEST, CLONES, GF, OUT = sys.argv[1:5]
+# Checkout of the index repo and the commit in it that holds licences/<family>/OFL.txt copies.
+LICENCE_REPO_DIR, LICENCE_REF = sys.argv[5:7]
+ALLOWED_LICENCE_NAMES = {"OFL.txt", "LICENSE.txt", "LICENSE"}
 man = json.load(open(MANIFEST))
 gf = json.load(open(GF))
 gf_names = {f["family"].casefold() for f in gf["families"]}
@@ -89,7 +92,16 @@ for spec in man["families"]:
         raise SystemExit(f"{spec['family']} is in Google Fonts")
     root = Path(CLONES) / spec["repo"].replace("/", "__")
     ref = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    lic_bytes = (root / spec["license"]).read_bytes()
+    # ArtCraft Launcher rejects the whole index when a licence file isn't named OFL.txt,
+    # LICENSE.txt or LICENSE. For other names, use the UTF-8 copy hosted in the index repo.
+    lic_entry = None
+    if spec["license"].split("/")[-1] not in ALLOWED_LICENCE_NAMES:
+        slug = re.sub(r"[^a-z0-9]+", "-", spec["family"].lower()).strip("-")
+        lic_path = f"licenses/{slug}/OFL.txt"
+        lic_bytes = (Path(LICENCE_REPO_DIR) / lic_path).read_bytes()
+        lic_entry = {"path": lic_path, "repo": man["index_repo"], "ref": LICENCE_REF}
+    else:
+        lic_bytes = (root / spec["license"]).read_bytes()
     enc = "utf-16" if lic_bytes[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8"
     lic_text = lic_bytes.decode(enc, "replace").replace("\r\n", "\n")
     kind = licence_kind(lic_text)
@@ -115,7 +127,9 @@ for spec in man["families"]:
         "designer": max(designers, key=designers.count) if designers else "",
         "categories": [spec["category"]], "subsets": [], "languages": [], "scripts": scripts,
         "license": kind,
-        "license_file": {"path": spec["license"], "size": len(lic_bytes), "sha256": hashlib.sha256(lic_bytes).hexdigest()},
+        "license_file": ({"path": lic_entry["path"], "size": len(lic_bytes), "sha256": hashlib.sha256(lic_bytes).hexdigest(),
+                          "repo": lic_entry["repo"], "ref": lic_entry["ref"]} if lic_entry else
+                         {"path": spec["license"], "size": len(lic_bytes), "sha256": hashlib.sha256(lic_bytes).hexdigest()}),
         "repo": spec["repo"], "ref": ref, "tags": sorted(spec["tags"]),
         "reserved_names": sorted(rfn, key=str.lower),
         "upstream": f"https://github.com/{spec['repo']}",
@@ -135,7 +149,7 @@ for f in families:
     f["languages"] = sorted(lpos[i] for i in f.pop("_lang_ids"))
     if not f["languages"]:
         print(f"note {f['family']}: no complete language coverage", file=sys.stderr)
-revs = sorted({f"{f['repo']}@{f['ref']}" for f in families})
+revs = sorted({f"{f['repo']}@{f['ref']}" for f in families} | {f"{f['license_file']['repo']}@{f['license_file']['ref']}" for f in families if "repo" in f["license_file"]})
 commit = hashlib.sha1("\n".join(revs).encode()).hexdigest()
 scripts_used = sorted({s for f in families for s in f["scripts"]})
 gf_scripts = {s["id"]: s for s in gf["scripts"]}

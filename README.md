@@ -54,5 +54,7 @@ Two more indexes, built with `build_vfonts.py` from a manifest of pinned upstrea
 
 ```sh
 # clone each manifest repo shallow as owner__repo into a folder, then:
-python build_vfonts.py vfonts_manifest.json CLONES google-fonts.json vfonts.json
+python build_vfonts.py vfonts_manifest.json CLONES google-fonts.json vfonts.json . <commit holding licenses/>
 ```
+
+ArtCraft Launcher rejects a whole index if any licence file is not named `OFL.txt`, `LICENSE.txt` or `LICENSE`. Families whose upstream licence uses another name point at an unchanged UTF-8 copy in `licenses/<family>/OFL.txt` in this repo.
