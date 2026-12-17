@@ -1,42 +1,147 @@
 {
-  "source": "v-fonts-ofl",
-  "name": "v-fonts.com open source (not on Google Fonts)",
-  "homepage": "https://v-fonts.com/licenses/open-source",
-  "index_repo": "anibalestrella/fontshare-font-index",
-  "families": [
-    {"family": "Amstelvar", "repo": "TypeNetwork/Amstelvar", "license": "OFL.txt", "category": "SERIF", "tags": ["Serif"],
-     "files": ["fonts/Amstelvar-Italic[GRAD,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,wdth,wght,opsz].ttf",
-               "fonts/Amstelvar-Roman[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,wdth,wght,opsz].ttf"]},
-    {"family": "Decovar", "repo": "TypeNetwork/Decovar", "license": "LICENSE.txt", "category": "DISPLAY", "tags": ["Display"],
-     "files": ["fonts/DecovarAlpha-VF.ttf"]},
-    {"family": "iA Writer Duo", "repo": "iaolo/iA-Fonts", "license": "iA Writer Duo/LICENSE.md", "category": "SANS_SERIF", "tags": ["Sans"],
-     "files": ["iA Writer Duo/Static/iAWriterDuoS-Bold.ttf", "iA Writer Duo/Static/iAWriterDuoS-BoldItalic.ttf",
-               "iA Writer Duo/Static/iAWriterDuoS-Italic.ttf", "iA Writer Duo/Static/iAWriterDuoS-Regular.ttf",
-               "iA Writer Duo/Variable/iAWriterDuoV-Italic.ttf", "iA Writer Duo/Variable/iAWriterDuoV.ttf"]},
-    {"family": "iA Writer Mono", "repo": "iaolo/iA-Fonts", "license": "iA Writer Mono/LICENSE.md", "category": "MONOSPACE", "tags": ["Monospace"],
-     "files": ["iA Writer Mono/Static/iAWriterMonoS-Bold.ttf", "iA Writer Mono/Static/iAWriterMonoS-BoldItalic.ttf",
-               "iA Writer Mono/Static/iAWriterMonoS-Italic.ttf", "iA Writer Mono/Static/iAWriterMonoS-Regular.ttf",
-               "iA Writer Mono/Variable/iAWriterMonoV-Italic.ttf", "iA Writer Mono/Variable/iAWriterMonoV.ttf"]},
-    {"family": "iA Writer Quattro", "repo": "iaolo/iA-Fonts", "license": "iA Writer Quattro/LICENSE.md", "category": "SANS_SERIF", "tags": ["Sans"],
-     "files": ["iA Writer Quattro/Static/iAWriterQuattroS-Bold.ttf", "iA Writer Quattro/Static/iAWriterQuattroS-BoldItalic.ttf",
-               "iA Writer Quattro/Static/iAWriterQuattroS-Italic.ttf", "iA Writer Quattro/Static/iAWriterQuattroS-Regular.ttf",
-               "iA Writer Quattro/Variable/iAWriterQuattroV-Italic.ttf", "iA Writer Quattro/Variable/iAWriterQuattroV.ttf"]},
-    {"family": "Minipax", "repo": "ronotypo/Minipax", "license": "LICENSE.txt", "category": "SERIF", "tags": ["Serif"],
-     "files": ["fonts/ttf/Minipax-Bold.ttf", "fonts/ttf/Minipax-Medium.ttf", "fonts/ttf/Minipax-Regular.ttf",
-               "fonts/ttf/Minipax-SemiBold.ttf", "fonts/variable/Minipax Variable.ttf"]},
-    {"family": "Secuela", "repo": "defharo/secuela-variable", "license": "OFL.txt", "category": "SANS_SERIF", "tags": ["Sans/Geometric"],
-     "files": ["FONTS/TTF/Secuela-Bold.ttf", "FONTS/TTF/Secuela-BoldItalic.ttf", "FONTS/TTF/Secuela-ExtraBold.ttf",
-               "FONTS/TTF/Secuela-ExtraBoldItalic.ttf", "FONTS/TTF/Secuela-Italic.ttf", "FONTS/TTF/Secuela-Light.ttf",
-               "FONTS/TTF/Secuela-LightItalic.ttf", "FONTS/TTF/Secuela-Medium.ttf", "FONTS/TTF/Secuela-MediumItalic.ttf",
-               "FONTS/TTF/Secuela-Regular.ttf",
-               "FONTS/Variable-TT/Secuela-Italic-v_1_787-TTF-VF.ttf", "FONTS/Variable-TT/Secuela-Regular-v_1_787-TTF-VF.ttf"]},
-    {"family": "Sudo", "repo": "jenskutilek/sudo-font", "license": "sudo/OFL.txt", "category": "MONOSPACE", "tags": ["Monospace"],
-     "files": ["sudo/SudoVariable.ttf"]},
-    {"family": "Sudo UI", "repo": "jenskutilek/sudo-font", "license": "sudo/OFL.txt", "category": "SANS_SERIF", "tags": ["Sans"],
-     "files": ["sudo/SudoUIVariable.ttf"]},
-    {"family": "Voto Serif GX", "repo": "twardoch/varfonts-ofl", "license": "VotoSerifGX-OFL/fonts.LICENSE", "category": "SERIF", "tags": ["Serif"],
-     "files": ["VotoSerifGX-OFL/Fonts/VotoSerifGX-VarTTF/VotoSerifGX.ttf"]},
-    {"family": "Zinzin", "repo": "twardoch/varfonts-ofl", "license": "ZinzinVF-OFL/fonts.LICENSE", "category": "DISPLAY", "tags": ["Display/Playful"],
-     "files": ["ZinzinVF-OFL/Fonts/ZinzinVF.ttf"]}
-  ]
+ "source": "v-fonts-ofl",
+ "name": "v-fonts.com open source (not on Google Fonts)",
+ "homepage": "https://v-fonts.com/licenses/open-source",
+ "index_repo": "anibalestrella/fontshare-font-index",
+ "families": [
+  {
+   "family": "Amstelvar",
+   "repo": "TypeNetwork/Amstelvar",
+   "license": "OFL.txt",
+   "category": "SERIF",
+   "tags": [
+    "Serif"
+   ],
+   "files": [
+    "fonts/Amstelvar-Italic[GRAD,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,wdth,wght,opsz].ttf",
+    "fonts/Amstelvar-Roman[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,wdth,wght,opsz].ttf"
+   ]
+  },
+  {
+   "family": "iA Writer Duo",
+   "repo": "iaolo/iA-Fonts",
+   "license": "iA Writer Duo/LICENSE.md",
+   "category": "SANS_SERIF",
+   "tags": [
+    "Sans"
+   ],
+   "files": [
+    "iA Writer Duo/Static/iAWriterDuoS-Bold.ttf",
+    "iA Writer Duo/Static/iAWriterDuoS-BoldItalic.ttf",
+    "iA Writer Duo/Static/iAWriterDuoS-Italic.ttf",
+    "iA Writer Duo/Static/iAWriterDuoS-Regular.ttf",
+    "iA Writer Duo/Variable/iAWriterDuoV-Italic.ttf",
+    "iA Writer Duo/Variable/iAWriterDuoV.ttf"
+   ]
+  },
+  {
+   "family": "iA Writer Mono",
+   "repo": "iaolo/iA-Fonts",
+   "license": "iA Writer Mono/LICENSE.md",
+   "category": "MONOSPACE",
+   "tags": [
+    "Monospace"
+   ],
+   "files": [
+    "iA Writer Mono/Static/iAWriterMonoS-Bold.ttf",
+    "iA Writer Mono/Static/iAWriterMonoS-BoldItalic.ttf",
+    "iA Writer Mono/Static/iAWriterMonoS-Italic.ttf",
+    "iA Writer Mono/Static/iAWriterMonoS-Regular.ttf",
+    "iA Writer Mono/Variable/iAWriterMonoV-Italic.ttf",
+    "iA Writer Mono/Variable/iAWriterMonoV.ttf"
+   ]
+  },
+  {
+   "family": "iA Writer Quattro",
+   "repo": "iaolo/iA-Fonts",
+   "license": "iA Writer Quattro/LICENSE.md",
+   "category": "SANS_SERIF",
+   "tags": [
+    "Sans"
+   ],
+   "files": [
+    "iA Writer Quattro/Static/iAWriterQuattroS-Bold.ttf",
+    "iA Writer Quattro/Static/iAWriterQuattroS-BoldItalic.ttf",
+    "iA Writer Quattro/Static/iAWriterQuattroS-Italic.ttf",
+    "iA Writer Quattro/Static/iAWriterQuattroS-Regular.ttf",
+    "iA Writer Quattro/Variable/iAWriterQuattroV-Italic.ttf",
+    "iA Writer Quattro/Variable/iAWriterQuattroV.ttf"
+   ]
+  },
+  {
+   "family": "Minipax",
+   "repo": "ronotypo/Minipax",
+   "license": "LICENSE.txt",
+   "category": "SERIF",
+   "tags": [
+    "Serif"
+   ],
+   "files": [
+    "fonts/ttf/Minipax-Bold.ttf",
+    "fonts/ttf/Minipax-Medium.ttf",
+    "fonts/ttf/Minipax-Regular.ttf",
+    "fonts/ttf/Minipax-SemiBold.ttf",
+    "fonts/variable/Minipax Variable.ttf"
+   ]
+  },
+  {
+   "family": "Secuela",
+   "repo": "defharo/secuela-variable",
+   "license": "OFL.txt",
+   "category": "SANS_SERIF",
+   "tags": [
+    "Sans/Geometric"
+   ],
+   "files": [
+    "FONTS/TTF/Secuela-Bold.ttf",
+    "FONTS/TTF/Secuela-BoldItalic.ttf",
+    "FONTS/TTF/Secuela-ExtraBold.ttf",
+    "FONTS/TTF/Secuela-ExtraBoldItalic.ttf",
+    "FONTS/TTF/Secuela-Italic.ttf",
+    "FONTS/TTF/Secuela-Light.ttf",
+    "FONTS/TTF/Secuela-LightItalic.ttf",
+    "FONTS/TTF/Secuela-Medium.ttf",
+    "FONTS/TTF/Secuela-MediumItalic.ttf",
+    "FONTS/TTF/Secuela-Regular.ttf",
+    "FONTS/Variable-TT/Secuela-Italic-v_1_787-TTF-VF.ttf",
+    "FONTS/Variable-TT/Secuela-Regular-v_1_787-TTF-VF.ttf"
+   ]
+  },
+  {
+   "family": "Sudo",
+   "repo": "jenskutilek/sudo-font",
+   "license": "sudo/OFL.txt",
+   "category": "MONOSPACE",
+   "tags": [
+    "Monospace"
+   ],
+   "files": [
+    "sudo/SudoVariable.ttf"
+   ]
+  },
+  {
+   "family": "Sudo UI",
+   "repo": "jenskutilek/sudo-font",
+   "license": "sudo/OFL.txt",
+   "category": "SANS_SERIF",
+   "tags": [
+    "Sans"
+   ],
+   "files": [
+    "sudo/SudoUIVariable.ttf"
+   ]
+  },
+  {
+   "family": "Zinzin",
+   "repo": "twardoch/varfonts-ofl",
+   "license": "ZinzinVF-OFL/fonts.LICENSE",
+   "category": "DISPLAY",
+   "tags": [
+    "Display/Playful"
+   ],
+   "files": [
+    "ZinzinVF-OFL/Fonts/ZinzinVF.ttf"
+   ]
+  }
+ ]
 }

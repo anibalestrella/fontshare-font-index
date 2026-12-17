@@ -1,0 +1,20 @@
+{
+ "source": "v-fonts-decovar",
+ "name": "v-fonts.com: Decovar",
+ "homepage": "https://v-fonts.com/licenses/open-source",
+ "index_repo": "anibalestrella/fontshare-font-index",
+ "families": [
+  {
+   "family": "Decovar",
+   "repo": "TypeNetwork/Decovar",
+   "license": "LICENSE.txt",
+   "category": "DISPLAY",
+   "tags": [
+    "Display"
+   ],
+   "files": [
+    "fonts/DecovarAlpha-VF.ttf"
+   ]
+  }
+ ]
+}

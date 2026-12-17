@@ -1,0 +1,20 @@
+{
+ "source": "v-fonts-voto-serif-gx",
+ "name": "v-fonts.com: Voto Serif GX",
+ "homepage": "https://v-fonts.com/licenses/open-source",
+ "index_repo": "anibalestrella/fontshare-font-index",
+ "families": [
+  {
+   "family": "Voto Serif GX",
+   "repo": "twardoch/varfonts-ofl",
+   "license": "VotoSerifGX-OFL/fonts.LICENSE",
+   "category": "SERIF",
+   "tags": [
+    "Serif"
+   ],
+   "files": [
+    "VotoSerifGX-OFL/Fonts/VotoSerifGX-VarTTF/VotoSerifGX.ttf"
+   ]
+  }
+ ]
+}

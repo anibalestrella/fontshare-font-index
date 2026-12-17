@@ -49,7 +49,7 @@ Two more indexes, built with `build_vfonts.py` from a manifest of pinned upstrea
 
 | Index | Add to ArtCraft Launcher | Families |
 |---|---|---|
-| v-fonts.com open source | `https://anibalestrella.github.io/fontshare-font-index/vfonts.json` | Amstelvar, Decovar, iA Writer Duo / Mono / Quattro, Minipax, Secuela, Sudo, Sudo UI, Voto Serif GX, Zinzin |
+| v-fonts.com open source | `https://anibalestrella.github.io/fontshare-font-index/vfonts.json` | Amstelvar, iA Writer Duo / Mono / Quattro, Minipax, Secuela, Sudo, Sudo UI, Zinzin |
 | Open Foundry | `https://anibalestrella.github.io/fontshare-font-index/openfoundry.json` | Bagnard, Bluu Next, Cotham Sans, Ostrich Sans (+ Dashed, Inline, Rounded), Reglo |
 
 ```sh
@@ -58,3 +58,5 @@ python build_vfonts.py vfonts_manifest.json CLONES google-fonts.json vfonts.json
 ```
 
 ArtCraft Launcher rejects a whole index if any licence file is not named `OFL.txt`, `LICENSE.txt` or `LICENSE`. Families whose upstream licence uses another name point at an unchanged UTF-8 copy in `licenses/<family>/OFL.txt` in this repo.
+
+Decovar (15 axes) and Voto Serif GX (567 named instances) exceed anything in the canonical indexes, so each has its own index in `extras/` (`decovar.json`, `voto-serif-gx.json`); if the launcher rejects one, the others are unaffected.
