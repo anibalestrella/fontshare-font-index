@@ -1,1 +1,36 @@
 # fontshare-font-index
+
+A [craft-font-index](https://github.com/storytold/craft-font-index) 1.2 source for ArtCraft Launcher covering the [Fontshare](https://www.fontshare.com/) families released under the SIL Open Font License.
+
+## Add to ArtCraft Launcher
+
+Settings → Fonts → Sources → add:
+
+```
+https://anibalestrella.github.io/fontshare-font-index/index.json
+```
+
+Fallback (jsDelivr): `https://cdn.jsdelivr.net/gh/anibalestrella/fontshare-font-index@main/index.json`
+
+A gzipped copy is at `index.json.gz`.
+
+## Contents
+
+- 27 families, 824 font files (OTF, static TTF, variable TTF).
+- Metadata only. Font binaries stay in each family's upstream GitHub repository, pinned to a commit, and are fetched from jsDelivr or raw.githubusercontent.com.
+- Every font and licence file carries `size` + `sha256`.
+- Fontshare families under the ITF Free Font License are excluded: that licence does not permit redistribution.
+
+## Build
+
+`build_index.py` is reproducible (same input, same bytes). It takes the Fontshare OFL list and pinned revisions from [DeadpixelDesign/artcraft-font-sources](https://github.com/DeadpixelDesign/artcraft-font-sources) (`indexes/fontshare.json`) and designer, category, tag, language and sample data from [storytold/craft-font-index](https://github.com/storytold/craft-font-index) (`indexes/google-fonts.json`). It re-downloads every licence and variable font at its pinned revision, verifies size and sha256, parses Reserved Font Names from the licence, and reads variable-font named instances from `fvar`.
+
+```sh
+pip install fonttools
+python build_index.py path/to/fontshare.json path/to/google-fonts.json index.json
+gzip -9 -n -c index.json > index.json.gz
+```
+
+## Licences
+
+Each font remains under the licence recorded for its family (`license`, `license_file`). Reserved Font Names are listed per family. This repository holds no font binaries.
