@@ -26,7 +26,7 @@ A gzipped copy is at `index.json.gz`.
 `build_index.py` is reproducible (same input, same bytes). It takes the Fontshare OFL list and pinned revisions from [DeadpixelDesign/artcraft-font-sources](https://github.com/DeadpixelDesign/artcraft-font-sources) (`indexes/fontshare.json`) and designer, category, tag, language and sample data from [storytold/craft-font-index](https://github.com/storytold/craft-font-index) (`indexes/google-fonts.json`). It re-downloads every licence and variable font at its pinned revision, verifies size and sha256, parses Reserved Font Names from the licence, and reads variable-font named instances from `fvar`.
 
 ```sh
-pip install fonttools
+pip install fonttools gflanguages
 python build_index.py path/to/fontshare.json path/to/google-fonts.json index.json
 gzip -9 -n -c index.json > index.json.gz
 ```

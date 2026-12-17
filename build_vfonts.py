@@ -74,6 +74,15 @@ def font_entry(path, blob, repo_root):
     designer = name.getDebugName(9) or ""
     return e, set(t.getBestCmap() or {}), designer
 
+# Languages, as the canonical generator derives them: every living language (known speaker
+# population, not historical) whose base exemplar characters are all in the family's cmap.
+import gflanguages
+GF_LANG = {l["id"]: l for l in gf["languages"]}
+LIVING = {}
+for lid, l in gflanguages.LoadLanguages().items():
+    if lid in GF_LANG and l.population and not l.historical and l.exemplar_chars.base:
+        LIVING[lid] = {ord(c) for c in l.exemplar_chars.base if c not in " {}"}
+
 families = []
 for spec in man["families"]:
     if spec["family"].casefold() in gf_names:
@@ -95,7 +104,8 @@ for spec in man["families"]:
         cmap |= cm
         if d:
             designers.append(d)
-    scripts = scripts_of(cmap) or ["Latn"]
+    lang_ids = sorted(lid for lid, chars in LIVING.items() if chars <= cmap)
+    scripts = sorted(set(scripts_of(cmap) or ["Latn"]) | {GF_LANG[l]["script"] for l in lang_ids})
     rfn = set()
     for m in RFN.finditer(head):
         rfn.update(n.strip() for n in re.findall(rf'[{Q}]([^{Q}]+)[{Q}]', m.group(1)))
@@ -114,10 +124,17 @@ for spec in man["families"]:
     }
     if copyright_:
         fam["copyright"] = copyright_
+    fam["_lang_ids"] = lang_ids
     families.append(fam)
     print(f"ok {spec['family']}: {kind}, {len(files)} files, {spec['repo']}@{ref[:8]}, rfn={fam['reserved_names']}", file=sys.stderr)
 
 families.sort(key=lambda f: f["family"].casefold())
+languages = sorted((GF_LANG[i] for i in {i for f in families for i in f["_lang_ids"]}), key=lambda l: l["id"])
+lpos = {l["id"]: n for n, l in enumerate(languages)}
+for f in families:
+    f["languages"] = sorted(lpos[i] for i in f.pop("_lang_ids"))
+    if not f["languages"]:
+        print(f"note {f['family']}: no complete language coverage", file=sys.stderr)
 revs = sorted({f"{f['repo']}@{f['ref']}" for f in families})
 commit = hashlib.sha1("\n".join(revs).encode()).hexdigest()
 scripts_used = sorted({s for f in families for s in f["scripts"]})
@@ -128,13 +145,13 @@ index = {
                     "file_urls": ["https://cdn.jsdelivr.net/gh/{repo}@{ref}/{path}",
                                   "https://raw.githubusercontent.com/{repo}/{ref}/{path}"]},
     "repo": man["index_repo"], "ref": commit,
-    "languages": [], "scripts": [gf_scripts[s] for s in scripts_used],
+    "languages": languages, "scripts": [gf_scripts[s] for s in scripts_used],
     "samples": {s: gf["samples"][s] for s in scripts_used if s in gf["samples"]},
     "families": families,
 }
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 head = {k: v for k, v in index.items() if k not in ("languages", "scripts", "samples", "families")}
-text = (dump(head)[:-1] + ',\n"languages":[]'
+text = (dump(head)[:-1] + ',\n"languages":[\n' + ",\n".join(dump(l) for l in languages) + "]"
         + ',\n"scripts":[\n' + ",\n".join(dump(s) for s in index["scripts"]) + "]"
         + ',\n"samples":{\n' + ",\n".join(f"{dump(k)}:{dump(v)}" for k, v in index["samples"].items()) + "}"
         + ',\n"families":[\n' + ",\n".join(dump(f) for f in families) + "]}\n")
